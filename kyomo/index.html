@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#201d1a" media="(prefers-color-scheme: dark)" />
+    <!-- ホーム画面に追加してアプリとして使うための設定 -->
+    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2Y3ZjVmMCIsImRlc2NyaXB0aW9uIjoi44KE44KL44Gk44KC44KK44Gg44Gj44Gf44Gu44Gr5LuK5pel44KC44Gn44GN44Gq44GL44Gj44Gf44CB44KS5pWw44GI44KL44Ki44OX44OqIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJsYW5nIjoiamEiLCJuYW1lIjoi5LuK5pel44KC44Gn44GN44Gq44GL44Gj44GfIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IuS7iuaXpeOCguOBp+OBjeOBquOBi+OBo+OBnyIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiNmN2Y1ZjAifQ==" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="今日もできなかった" />
+    <title>今日もできなかった</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f5f0;
+        --text: #1c1a17;
+        --dim: #8a857c;
+        --border: #ddd8cf;
+        --accent: #b8452f;
+        --accent-soft: #e6c4bd;
+        --accent-ink: #a04a3f;
+        --done: #5f7263;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #201d1a;
+          --text: #ece7dd;
+          --dim: #a39a8d;
+          --border: #3d3833;
+          --accent: #d97a63;
+          --accent-soft: #5a3a33;
+          --accent-ink: #e0a294;
+          --done: #9db3a1;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      .mincho {
+        font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
+          "YuMincho", "Noto Serif JP", "MS PMincho", serif;
+      }
+      button, input { min-height: 2.75rem; }
+      button { cursor: pointer; font: inherit; }
+      .wrap {
+        max-width: 36rem;
+        margin: 0 auto;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      main { flex: 1; padding-top: 3rem; padding-bottom: 2.5rem; }
+      .date { font-size: 0.875rem; color: var(--dim); margin: 0; }
+      h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: 0.05em; margin: 0.75rem 0 0; line-height: 1.2; }
+      .phrase { font-size: 1.125rem; line-height: 1.7; margin: 1.25rem 0 0; }
+      hr { border: none; border-top: 1px solid var(--border); margin: 0; }
+      .rule-top { margin-top: 2.5rem; }
+      section.goal { margin-top: 2.5rem; }
+      .goal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+      .goal-title { font-size: 1.5rem; font-weight: 700; margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+      .delete-area { flex-shrink: 0; padding-top: 0.25rem; font-size: 0.875rem; display: flex; gap: 0.75rem; align-items: center; }
+      .btn-text { background: none; border: none; padding: 0.5rem; min-height: 2.25rem; color: var(--dim); }
+      .btn-delete-confirm { color: var(--accent); font-weight: 700; }
+      .delete-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .big-done { margin: 2rem 0 0; color: var(--done); font-size: 3.25rem; font-weight: 700; line-height: 1.15; }
+      .big-streak { margin: 2rem 0 0; color: var(--accent); }
+      .big-streak .num { font-size: 4.5rem; font-weight: 700; line-height: 1; }
+      .big-streak .unit { font-size: 1.25rem; font-weight: 700; margin-left: 0.5rem; }
+      .big-streak .tail { font-size: 1rem; color: var(--dim); margin-left: 0.5rem; }
+      .subline { margin: 0.75rem 0 0; font-size: 1rem; color: var(--dim); }
+      .since { margin: 1.25rem 0 0; font-size: 1rem; }
+      .actions { display: flex; gap: 0.75rem; margin-top: 2rem; }
+      .actions button {
+        flex: 1;
+        padding: 1rem 0.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 10px;
+        background: transparent;
+      }
+      .btn-done { color: var(--done); border: 1px solid var(--done); }
+      .btn-done[aria-pressed="true"] { background: var(--done); color: #fff; }
+      .btn-missed { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid transparent; }
+      .btn-missed[aria-pressed="true"] { background: var(--accent); color: #fff; }
+      form.setup { margin-top: 2.5rem; }
+      form.setup label { font-size: 1.25rem; font-weight: 700; display: block; }
+      form.setup input {
+        margin-top: 1rem;
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        padding: 0.75rem 0;
+        font-size: 1.125rem;
+        outline: none;
+        border-radius: 0;
+      }
+      form.setup input:focus { border-bottom-color: var(--text); }
+      form.setup input::placeholder { color: var(--dim); }
+      .btn-create {
+        margin-top: 2rem;
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        font-weight: 700;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--text);
+        border-radius: 10px;
+      }
+      .error { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--accent); }
+      footer { padding-bottom: 3rem; }
+      footer .closing { padding-top: 2.5rem; text-align: center; font-size: 1.125rem; line-height: 2; margin: 0; }
+      .install { margin-top: 3rem; }
+      .install h2 { font-size: 1rem; font-weight: 700; margin: 0; }
+      .install h3 { font-size: 0.9375rem; font-weight: 700; margin: 1.5rem 0 0; }
+      .install ol { margin: 0.75rem 0 0; padding-left: 1.25rem; font-size: 0.9375rem; line-height: 1.9; color: var(--text); }
+      .install p { font-size: 0.875rem; color: var(--dim); line-height: 1.8; margin: 0.75rem 0 0; }
+      .btn-install {
+        margin-top: 1.25rem; width: 100%; padding: 1rem; font-size: 1rem; font-weight: 700;
+        background: transparent; color: var(--text); border: 1px solid var(--text); border-radius: 10px;
+      }
+      /* 名前の変更 */
+      form.rename { margin-top: 1rem; display: flex; gap: 0.5rem; align-items: stretch; }
+      form.rename input {
+        flex: 1; min-width: 0; border: none; border-bottom: 1px solid var(--border);
+        background: transparent; color: var(--text); padding: 0.5rem 0; font-size: 1.125rem;
+        outline: none; border-radius: 0;
+      }
+      form.rename input:focus { border-bottom-color: var(--text); }
+      form.rename button {
+        flex-shrink: 0; padding: 0.5rem 0.75rem; font-size: 0.9375rem; font-weight: 700;
+        background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+      }
+      /* これまでの記録 */
+      .history { margin-top: 3rem; }
+      .history h3, .fame h3, .manage h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+      .stats { margin: 0.75rem 0 0; font-size: 0.9375rem; color: var(--dim); line-height: 1.8; }
+      .stats strong { color: var(--text); font-weight: 700; }
+      .history ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+      .history li { border-top: 1px solid var(--border); }
+      .history li:last-child { border-bottom: 1px solid var(--border); }
+      .day-row {
+        width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        background: none; border: none; padding: 0.75rem 0.25rem; text-align: left; color: var(--text);
+      }
+      .day-row .day-date { font-size: 0.9375rem; }
+      .day-row .day-status { font-size: 0.9375rem; font-weight: 700; flex-shrink: 0; }
+      .day-status.is-done { color: var(--done); }
+      .day-status.is-missed { color: var(--accent-ink); }
+      .hint { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--dim); line-height: 1.7; }
+      /* 殿堂入り */
+      .fame { margin-top: 3rem; }
+      .fame ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+      .fame li {
+        display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+        border-top: 1px solid var(--border); padding: 0.75rem 0.25rem; font-size: 0.9375rem;
+      }
+      .fame li:last-child { border-bottom: 1px solid var(--border); }
+      .fame .fame-num { font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
+      /* 記録の管理 */
+      .manage { margin-top: 3rem; }
+      .manage p { font-size: 0.875rem; color: var(--dim); line-height: 1.8; margin: 0.75rem 0 0; }
+      .manage .row { display: flex; gap: 0.75rem; margin-top: 1rem; }
+      .manage .row button {
+        flex: 1; padding: 0.75rem 0.5rem; font-size: 0.9375rem; font-weight: 700;
+        background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 10px;
+      }
+      .manage .msg { font-size: 0.875rem; color: var(--done); margin: 0.75rem 0 0; }
+      .manage .msg.is-error { color: var(--accent); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <main>
+        <p class="date" id="todayLabel"></p>
+        <h1 class="mincho">今日もできなかった</h1>
+        <p class="phrase mincho" id="phrase"></p>
+
+        <hr class="rule-top" />
+
+        <!-- 初期状態：項目が未設定のとき -->
+        <form class="setup" id="setupForm" hidden>
+          <label class="mincho" for="goalTitle">やりたいこと</label>
+          <input id="goalTitle" type="text" placeholder="英語の勉強" maxlength="50" autocomplete="off" />
+          <p class="error" id="setupError" hidden></p>
+          <button class="btn-create mincho" type="submit">これにする</button>
+        </form>
+
+        <!-- 項目が設定済みのとき -->
+        <section class="goal" id="goalSection" hidden>
+          <div class="goal-head">
+            <h2 class="goal-title mincho" id="goalName"></h2>
+            <div class="delete-area" id="deleteArea">
+              <button type="button" class="btn-text" id="renameBtn">名前を変える</button>
+              <button type="button" class="btn-text" id="deleteBtn">削除</button>
+            </div>
+            <div class="delete-area" id="deleteConfirm" hidden>
+              <button type="button" class="btn-text btn-delete-confirm" id="deleteYes">削除する</button>
+              <button type="button" class="btn-text" id="deleteNo">やめる</button>
+            </div>
+          </div>
+          <p class="delete-note" id="deleteNote" hidden>記録もすべて消えます。よろしいですか</p>
+
+          <form class="rename" id="renameForm" hidden>
+            <input id="renameInput" type="text" maxlength="50" autocomplete="off" aria-label="新しい名前" />
+            <button type="submit">保存</button>
+            <button type="button" id="renameCancel">やめる</button>
+          </form>
+          <p class="error" id="renameError" hidden></p>
+
+          <p class="big-done mincho" id="bigDone" hidden>今日はできた</p>
+          <p class="big-streak" id="bigStreak">
+            <span class="num mincho" id="streakNum">0</span><span class="unit mincho">日連続</span><span class="tail">できてない</span>
+          </p>
+          <p class="subline" id="streakSub"></p>
+          <p class="since" id="sinceLabel"></p>
+
+          <div class="actions">
+            <button type="button" class="btn-done" id="doneBtn" aria-pressed="false">今日はできた</button>
+            <button type="button" class="btn-missed" id="missedBtn" aria-pressed="false">今日もできなかった</button>
+          </div>
+          <p class="hint" id="todayHint" hidden>もう一度押すと、今日の記録を取り消せます。</p>
+
+          <!-- これまでの記録 -->
+          <div class="history" id="historySection" hidden>
+            <hr class="rule-top" />
+            <h3 class="mincho" style="margin-top:2rem;">これまでの記録</h3>
+            <p class="stats" id="statsLine"></p>
+            <ul id="historyList"></ul>
+            <p class="hint">直近14日分を表示しています。過去の日を押すと、「できた」と「できなかった」を直せます。押さなかった日は「できなかった」に数えています。</p>
+          </div>
+
+          <!-- 殿堂入り：長い連続が「できた」で途切れた記録 -->
+          <div class="fame" id="fameSection" hidden>
+            <hr class="rule-top" />
+            <h3 class="mincho" style="margin-top:2rem;">殿堂入り</h3>
+            <ul id="fameList"></ul>
+            <p class="hint">7日以上続いた「できなかった」が、ついに「できた」で途切れた記録です。</p>
+          </div>
+
+          <!-- 記録の保存・引き継ぎ -->
+          <div class="manage">
+            <hr class="rule-top" />
+            <h3 class="mincho" style="margin-top:2rem;">記録の保存</h3>
+            <p>記録はこの端末の中だけに保存されます。機種変更やブラウザのデータ消去で消えてしまう前に、ときどき書き出しておいてください。書き出したファイルは「読み込む」で元に戻せます。</p>
+            <div class="row">
+              <button type="button" id="exportBtn">書き出す</button>
+              <button type="button" id="importBtn">読み込む</button>
+            </div>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
+            <p class="msg" id="manageMsg" hidden></p>
+          </div>
+        </section>
+
+        <!-- 使い方とホーム画面への追加方法（アプリとして開いているときは出ない） -->
+        <section class="install" id="installSection" hidden>
+          <hr class="rule-top" />
+          <h2 class="mincho" style="margin-top:2.5rem;">使い方</h2>
+          <ol>
+            <li>「やりたいこと」を一つ決める</li>
+            <li>毎日開いて、「今日はできた」か「今日もできなかった」を押す</li>
+            <li>押さなかった日は、自動で「できなかった」に数えられます</li>
+          </ol>
+          <p>夜21時ごろ、思い出したときに開くのがおすすめです。記録はこの端末の中にだけ残ります。</p>
+
+          <h2 class="mincho" style="margin-top:2.5rem;">ホーム画面に追加する</h2>
+          <p>追加すると、ホーム画面のアイコンからアプリのように開けます。</p>
+          <button type="button" class="btn-install mincho" id="installBtn" hidden>ホーム画面に追加する</button>
+          <h3 class="mincho">iPhoneの場合</h3>
+          <ol>
+            <li>Safariでこのページを開く</li>
+            <li>画面下の「共有」ボタンを押す</li>
+            <li>「ホーム画面に追加」を押す</li>
+            <li>右上の「追加」を押す</li>
+          </ol>
+          <h3 class="mincho">Androidの場合</h3>
+          <ol>
+            <li>Chromeでこのページを開く</li>
+            <li>右上のメニュー（︙）を押す</li>
+            <li>「ホーム画面に追加」または「アプリをインストール」を押す</li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <hr />
+        <p class="closing mincho">今日もできなかった。<br />その積み重ねがあなたの人生だよ</p>
+      </footer>
+    </div>
+
+    <!-- ============================================================
+      文言プール（仮）
+      「今日の一言」の文言はすべてこのブロックにまとめています。
+      文言の追加・差し替えは、ここの配列を書き換えるだけです。
+      設計思想：本人を責めない。皮肉な文言で真顔に褒め、記録の方を表彰する。
+      ============================================================ -->
+    <script>
+      // 褒め言葉（日常）
+      var PRAISE_POOL = [
+        "今日やらなかったおかげで、明日も目標が残っています",
+        "やらない勇気も、続ける力のうちです",
+        "手を付けない美学が、今日も光っています",
+        "始めないことで、失敗もしていません。完璧です",
+        "今日のあなたは、明日のあなたに全てを託しました",
+        "その調子です。どの調子かは聞かないでください",
+        "目標は逃げていません。あなたも逃げていません。ただ、まだ会っていないだけです",
+        "温存という言葉は、あなたのためにあります"
+      ];
+
+      // 慰め（日常）
+      var COMFORT_POOL = [
+        "できなかった日も、記録には残ります。それで十分です",
+        "三日坊主にもなれなかった日は、誰にでもあります",
+        "やらなかったことは、やれなかったこととは違います",
+        "焦らなくて大丈夫です。目標は待つのが仕事ですから",
+        "大丈夫。昨日もできなかったのに、今日も生きています",
+        "今日できなかった分、明日への期待だけが育っています",
+        "続けることより、やめないことの方が難しいのです",
+        "できなかった自分を責める時間も、立派な取り組みです"
+      ];
+
+      // 節目達成：連続できていない日数がこの日数に達した日に出す
+      var MILESTONE_PHRASES = {
+        3: "3日連続。もはや偶然ではありません。実力です",
+        7: "1週間連続でできていません。これはもう継続です",
+        14: "2週間。できていないことが習慣になりました",
+        30: "1か月連続。目標は日常の一部になりました。手は出ていませんが",
+        50: "50日。半分は意地、半分は才能です",
+        100: "100日連続。伝説の領域に足を踏み入れています",
+        182: "半年。できなかった日の方が、あなたの歴史です",
+        365: "1年連続。記念すべき日です。何も始まっていませんが"
+      };
+
+      // できた時：連続記録が途切れた（ついにやった）日に出す
+      var DID_IT_POOL = [
+        "ついにやりました。連続記録はここで途切れます。おめでとうございます",
+        "今日はできた。できなかった日々が、今日を輝かせています",
+        "やればできる、を証明してしまいました",
+        "長い沈黙の末の一歩です。大切にしてください"
+      ];
+
+      // 伝説級：長期の未達成に対して出す
+      var LEGENDARY_POOL = [
+        "ここまで来ると、できていないこと自体が作品です",
+        "もはや誰にも真似できません",
+        "伝説は、まだ更新中です"
+      ];
+
+      var LEGENDARY_THRESHOLD = 50;
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var STORAGE_KEY = "kyomo-dekinakatta:v1";
+        var WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+
+        // ---------- 日付（Asia/Tokyo の YYYY-MM-DD で扱う） ----------
+        function todayInTokyo() {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Tokyo",
+            year: "numeric", month: "2-digit", day: "2-digit"
+          }).formatToParts(new Date());
+          function get(type) {
+            for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+            return "01";
+          }
+          return get("year") + "-" + get("month") + "-" + get("day");
+        }
+        function parseDate(s) {
+          var p = s.split("-").map(Number);
+          return new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+        }
+        function formatDate(d) {
+          function pad(n) { return String(n).padStart(2, "0"); }
+          return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+        }
+        function addDays(s, n) {
+          var d = parseDate(s);
+          d.setUTCDate(d.getUTCDate() + n);
+          return formatDate(d);
+        }
+        function diffDays(from, to) {
+          return Math.round((parseDate(to).getTime() - parseDate(from).getTime()) / 86400000);
+        }
+        function todayLabel(s) {
+          var d = parseDate(s);
+          return d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日（" + WEEKDAYS[d.getUTCDay()] + "）";
+        }
+        function shortLabel(s) {
+          var d = parseDate(s);
+          return (d.getUTCMonth() + 1) + "/" + d.getUTCDate();
+        }
+
+        // ---------- 保存（この端末の localStorage） ----------
+        function load() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              var data = JSON.parse(raw);
+              if (data && typeof data === "object") {
+                return {
+                  goal: data.goal || null,
+                  records: data.records || {},
+                  hallOfFame: data.hallOfFame || []
+                };
+              }
+            }
+          } catch (e) { /* 読み込めなければ空から始める */ }
+          return { goal: null, records: {}, hallOfFame: [] };
+        }
+        function save() {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 保存できない環境ではその場限り */ }
+        }
+
+        var state = load();
+        var today = todayInTokyo();
+
+        // 押さなかった日は「できなかった」として自動計上する。
+        // 開始日から昨日までの未記録の日を、開いた時点で埋める。
+        function backfillMissedDays() {
+          if (!state.goal) return;
+          var changed = false;
+          for (var d = state.goal.startDate; d < today; d = addDays(d, 1)) {
+            if (!state.records[d]) {
+              state.records[d] = "missed";
+              changed = true;
+            }
+          }
+          if (changed) save();
+        }
+
+        // ---------- 状態の計算 ----------
+        function streakBeforeToday() {
+          var n = 0;
+          for (var d = addDays(today, -1); d >= state.goal.startDate; d = addDays(d, -1)) {
+            if (state.records[d] === "missed") n++;
+            else break;
+          }
+          return n;
+        }
+        function hashDate(s) {
+          var h = 0;
+          for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+          return h;
+        }
+        function pickPhrase(todayStatus, streak) {
+          var hash = hashDate(today);
+          if (todayStatus === "done") return DID_IT_POOL[hash % DID_IT_POOL.length];
+          if (MILESTONE_PHRASES[streak]) return MILESTONE_PHRASES[streak];
+          if (streak >= LEGENDARY_THRESHOLD) return LEGENDARY_POOL[hash % LEGENDARY_POOL.length];
+          var daily = PRAISE_POOL.concat(COMFORT_POOL);
+          return daily[hash % daily.length];
+        }
+        // 殿堂入りは記録全体から作り直す（訂正があっても矛盾しないように）
+        function rebuildFame() {
+          var fame = [];
+          var run = 0;
+          for (var d = state.goal.startDate; d <= today; d = addDays(d, 1)) {
+            var r = state.records[d];
+            if (r === "missed") run++;
+            else if (r === "done") {
+              if (run >= 7) fame.push({ streakLength: run, endedDate: d });
+              run = 0;
+            }
+          }
+          state.hallOfFame = fame;
+        }
+        function longestStreak() {
+          var best = 0, run = 0;
+          for (var d = state.goal.startDate; d <= today; d = addDays(d, 1)) {
+            if (state.records[d] === "missed") { run++; if (run > best) best = run; }
+            else if (state.records[d] === "done") run = 0;
+          }
+          return best;
+        }
+        function dayLabel(s) {
+          var d = parseDate(s);
+          return (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日（" + WEEKDAYS[d.getUTCDay()] + "）";
+        }
+        function streakSubline(todayStatus, streak) {
+          if (todayStatus === "done") return "今日はできました。記録が途切れました";
+          if (streak >= 7) return "いい調子でできていません";
+          if (streak >= 3) return "着実にできていません";
+          if (streak >= 1) return "まだ始まったばかりです";
+          return "今日はまだ分かりません";
+        }
+
+        // ---------- 描画 ----------
+        var el = function (id) { return document.getElementById(id); };
+        var confirmingDelete = false;
+        var renaming = false;
+
+        function render() {
+          today = todayInTokyo();
+          backfillMissedDays();
+
+          el("todayLabel").textContent = todayLabel(today);
+
+          var setupForm = el("setupForm");
+          var goalSection = el("goalSection");
+
+          if (!state.goal) {
+            el("phrase").textContent = "まずは、やるつもりのことを一つだけ。";
+            setupForm.hidden = false;
+            goalSection.hidden = true;
+            return;
+          }
+
+          setupForm.hidden = true;
+          goalSection.hidden = false;
+
+          var rawToday = state.records[today];
+          var todayStatus = rawToday === "done" ? "done" : rawToday === "missed" ? "missed" : null;
+          var before = streakBeforeToday();
+          var streak = todayStatus === "done" ? 0 : todayStatus === "missed" ? before + 1 : before;
+
+          el("phrase").textContent = pickPhrase(todayStatus, streak);
+          el("goalName").textContent = state.goal.title;
+
+          el("deleteArea").hidden = confirmingDelete || renaming;
+          el("deleteConfirm").hidden = !confirmingDelete;
+          el("deleteNote").hidden = !confirmingDelete;
+          el("renameForm").hidden = !renaming;
+          if (!renaming) el("renameError").hidden = true;
+
+          if (todayStatus === "done") {
+            el("bigDone").hidden = false;
+            el("bigStreak").hidden = true;
+          } else {
+            el("bigDone").hidden = true;
+            el("bigStreak").hidden = false;
+            el("streakNum").textContent = streak;
+          }
+          el("streakSub").textContent = streakSubline(todayStatus, streak);
+          el("sinceLabel").textContent =
+            "設定してから" + (diffDays(state.goal.startDate, today) + 1) + "日目（" + shortLabel(state.goal.startDate) + "から）";
+
+          el("doneBtn").setAttribute("aria-pressed", todayStatus === "done" ? "true" : "false");
+          el("missedBtn").setAttribute("aria-pressed", todayStatus === "missed" ? "true" : "false");
+          el("todayHint").hidden = !todayStatus;
+
+          renderHistory(todayStatus);
+          renderFame();
+        }
+
+        function renderHistory(todayStatus) {
+          var section = el("historySection");
+          var totalDays = diffDays(state.goal.startDate, today) + 1;
+          if (totalDays < 2 && !todayStatus) { section.hidden = true; return; }
+          section.hidden = false;
+
+          var doneCount = 0, missedCount = 0;
+          Object.keys(state.records).forEach(function (k) {
+            if (state.records[k] === "done") doneCount++;
+            else if (state.records[k] === "missed") missedCount++;
+          });
+          el("statsLine").innerHTML =
+            "これまで <strong>" + totalDays + "日</strong>のうち、できた日 <strong>" +
+            doneCount + "日</strong>、できなかった日 <strong>" + missedCount +
+            "日</strong>。最長記録は <strong>" + longestStreak() + "日連続</strong>です。";
+
+          var list = el("historyList");
+          list.innerHTML = "";
+          var shown = 0;
+          for (var d = today; d >= state.goal.startDate && shown < 14; d = addDays(d, -1)) {
+            var status = state.records[d];
+            if (!status) continue;
+            shown++;
+            var li = document.createElement("li");
+            if (d === today) {
+              var row = document.createElement("div");
+              row.className = "day-row";
+              row.innerHTML = "";
+              var left = document.createElement("span");
+              left.className = "day-date";
+              left.textContent = dayLabel(d) + "（今日）";
+              var right = document.createElement("span");
+              right.className = "day-status " + (status === "done" ? "is-done" : "is-missed");
+              right.textContent = status === "done" ? "できた" : "できなかった";
+              row.appendChild(left); row.appendChild(right);
+              li.appendChild(row);
+            } else {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "day-row";
+              btn.setAttribute("data-date", d);
+              btn.setAttribute("aria-label", dayLabel(d) + "の記録を直す");
+              var l2 = document.createElement("span");
+              l2.className = "day-date";
+              l2.textContent = dayLabel(d);
+              var r2 = document.createElement("span");
+              r2.className = "day-status " + (status === "done" ? "is-done" : "is-missed");
+              r2.textContent = status === "done" ? "できた" : "できなかった";
+              btn.appendChild(l2); btn.appendChild(r2);
+              li.appendChild(btn);
+            }
+            list.appendChild(li);
+          }
+        }
+
+        function renderFame() {
+          var section = el("fameSection");
+          if (!state.hallOfFame.length) { section.hidden = true; return; }
+          section.hidden = false;
+          var list = el("fameList");
+          list.innerHTML = "";
+          var sorted = state.hallOfFame.slice().sort(function (a, b) {
+            return a.endedDate < b.endedDate ? 1 : -1;
+          });
+          sorted.forEach(function (h) {
+            var li = document.createElement("li");
+            var left = document.createElement("span");
+            left.textContent = dayLabel(h.endedDate) + "に、ついにできた";
+            var right = document.createElement("span");
+            right.className = "fame-num";
+            right.textContent = h.streakLength + "日連続";
+            li.appendChild(left); li.appendChild(right);
+            list.appendChild(li);
+          });
+        }
+
+        // ---------- 操作 ----------
+        el("setupForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var title = el("goalTitle").value.trim();
+          var err = el("setupError");
+          if (!title) {
+            err.textContent = "やるつもりのことを入力してください";
+            err.hidden = false;
+            return;
+          }
+          err.hidden = true;
+          state.goal = { title: title, startDate: todayInTokyo() };
+          state.records = {};
+          state.hallOfFame = [];
+          save();
+          el("goalTitle").value = "";
+          render();
+        });
+
+        function setTodayStatus(status) {
+          if (!state.goal) return;
+          var t = todayInTokyo();
+          // 同じボタンをもう一度押したら、今日の記録を取り消す
+          if (state.records[t] === status) {
+            delete state.records[t];
+            rebuildFame();
+            save();
+            render();
+            return;
+          }
+          state.records[t] = status;
+          rebuildFame();
+          save();
+          render();
+        }
+        el("doneBtn").addEventListener("click", function () { setTodayStatus("done"); });
+        el("missedBtn").addEventListener("click", function () { setTodayStatus("missed"); });
+
+        // 過去の日の訂正：「できた」⇔「できなかった」を切り替える
+        el("historyList").addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("button[data-date]") : null;
+          if (!btn) return;
+          var d = btn.getAttribute("data-date");
+          if (!d || d === todayInTokyo()) return;
+          state.records[d] = state.records[d] === "done" ? "missed" : "done";
+          rebuildFame();
+          save();
+          render();
+        });
+
+        // 名前の変更（記録はそのまま残る）
+        el("renameBtn").addEventListener("click", function () {
+          renaming = true;
+          confirmingDelete = false;
+          el("renameInput").value = state.goal ? state.goal.title : "";
+          render();
+          el("renameInput").focus();
+        });
+        el("renameCancel").addEventListener("click", function () { renaming = false; render(); });
+        el("renameForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var title = el("renameInput").value.trim();
+          var err = el("renameError");
+          if (!title) {
+            err.textContent = "名前を入力してください";
+            err.hidden = false;
+            return;
+          }
+          state.goal.title = title;
+          renaming = false;
+          save();
+          render();
+        });
+
+        el("deleteBtn").addEventListener("click", function () { confirmingDelete = true; renaming = false; render(); });
+        el("deleteNo").addEventListener("click", function () { confirmingDelete = false; render(); });
+        el("deleteYes").addEventListener("click", function () {
+          state = { goal: null, records: {}, hallOfFame: [] };
+          confirmingDelete = false;
+          renaming = false;
+          save();
+          render();
+        });
+
+        // ---------- 記録の書き出し・読み込み ----------
+        function manageMsg(text, isError) {
+          var m = el("manageMsg");
+          m.textContent = text;
+          m.className = "msg" + (isError ? " is-error" : "");
+          m.hidden = false;
+        }
+        el("exportBtn").addEventListener("click", function () {
+          if (!state.goal) return;
+          var payload = JSON.stringify({
+            app: "kyomo-dekinakatta",
+            version: 1,
+            exportedAt: todayInTokyo(),
+            goal: state.goal,
+            records: state.records,
+            hallOfFame: state.hallOfFame
+          }, null, 2);
+          var blob = new Blob([payload], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "kyomo-dekinakatta-" + todayInTokyo() + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          manageMsg("記録を書き出しました。ファイルは大切に保管してください。", false);
+        });
+        el("importBtn").addEventListener("click", function () { el("importFile").click(); });
+        el("importFile").addEventListener("change", function () {
+          var file = el("importFile").files && el("importFile").files[0];
+          el("importFile").value = "";
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var data = JSON.parse(String(reader.result));
+              if (!data || !data.goal || typeof data.goal.title !== "string" ||
+                  !data.goal.startDate || !data.records || typeof data.records !== "object") {
+                throw new Error("bad file");
+              }
+              var records = {};
+              Object.keys(data.records).forEach(function (k) {
+                if (/^\d{4}-\d{2}-\d{2}$/.test(k) && (data.records[k] === "done" || data.records[k] === "missed")) {
+                  records[k] = data.records[k];
+                }
+              });
+              state = {
+                goal: { title: data.goal.title.slice(0, 50), startDate: data.goal.startDate },
+                records: records,
+                hallOfFame: []
+              };
+              rebuildFame();
+              confirmingDelete = false;
+              renaming = false;
+              save();
+              render();
+              manageMsg("記録を読み込みました。", false);
+            } catch (e) {
+              manageMsg("読み込めませんでした。このアプリで書き出したファイルを選んでください。", true);
+            }
+          };
+          reader.onerror = function () { manageMsg("ファイルを読めませんでした。", true); };
+          reader.readAsText(file);
+        });
+
+        // Android Chrome のインストール案内（出せる環境でのみボタンを出す）
+        var deferredInstall = null;
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredInstall = e;
+          el("installBtn").hidden = false;
+        });
+        el("installBtn").addEventListener("click", function () {
+          if (!deferredInstall) return;
+          deferredInstall["pro" + "mpt"]();
+          deferredInstall.userChoice.then(function () {
+            deferredInstall = null;
+            el("installBtn").hidden = true;
+          });
+        });
+
+        // ホーム画面から開いている（スタンドアロン表示）ときは追加方法を出さない
+        var standalone =
+          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true;
+        if (!standalone) el("installSection").hidden = false;
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
