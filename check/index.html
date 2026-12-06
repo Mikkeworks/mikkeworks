@@ -60,7 +60,7 @@ section[id],#faq{scroll-margin-top:132px}.flowgrid{grid-auto-rows:auto!important
 </head>
 <body>
 
-<div style="background:var(--ink);color:var(--paper);font-size:12.5px;text-align:center;padding:8px 16px;letter-spacing:.03em">近日受付開始｜現在、申込受付の準備中です</div>
+
 
 <header class="hdrbar">
   <div class="wrap hdr">
@@ -87,8 +87,8 @@ section[id],#faq{scroll-margin-top:132px}.flowgrid{grid-auto-rows:auto!important
       </div>
       <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center">
         <div style="line-height:1.3;text-align:center">
-          <span class="maru" style="font-weight:900;font-size:26px">54,780円</span><span style="font-size:12.5px;font-weight:700">（税込）</span>
-          <div style="font-size:12px;color:var(--ink2)">本体 49,800円（税別）／ 1店舗</div>
+          <span class="maru" style="font-weight:900;font-size:26px">39,800円</span>
+          <div style="font-size:12px;color:var(--ink2)">1店舗 ・ 先着3店舗モニター価格</div>
         </div>
         <a class="btn" href="#apply">診断を申し込む →</a>
       </div>
@@ -282,9 +282,10 @@ section[id],#faq{scroll-margin-top:132px}.flowgrid{grid-auto-rows:auto!important
     <p class="lead">面談は原則不要。<br>PDFレポートをメールでお届けします。</p>
     <div style="margin-top:32px;background:linear-gradient(120deg,#E4653F,var(--tomato));border-radius:28px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:center;color:#fff;box-shadow:0 16px 44px rgba(178,63,39,.28)">
       <div style="text-align:center">
-        <p style="margin:0 0 6px;font-weight:900;font-size:15px">みっけチェック ／ 1店舗</p>
-        <p style="margin:0" class="maru"><span style="font-weight:900;font-size:clamp(46px,7vw,76px);line-height:1">54,780</span><span style="font-weight:900;font-size:22px">円</span></p>
-        <p style="margin:8px 0 0;font-size:14px;font-weight:700">（税込）本体価格 49,800円 ＋ 消費税 4,980円</p>
+        <p style="margin:0 0 6px;font-weight:900;font-size:15px">みっけチェック ／ 1店舗 ・ モニター価格（先着3店舗）</p>
+        <p style="margin:0" class="maru"><span style="font-weight:900;font-size:clamp(46px,7vw,76px);line-height:1">39,800</span><span style="font-weight:900;font-size:22px">円</span></p>
+        <p style="margin:8px 0 0;font-size:14px;font-weight:700">通常価格は49,800円です</p>
+        <p style="margin:4px 0 0;font-size:14px;font-weight:700">インボイス（適格請求書）は発行できません</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch">
         <p style="margin:0;background:#FFFDF8;color:var(--ink);border-radius:16px;padding:14px 18px;font-weight:700;font-size:14.5px;text-align:center">お申し込みから<br><span class="maru" style="font-weight:900;font-size:21px;color:var(--tomato)">7日以内に納品</span></p>
@@ -344,7 +345,7 @@ section[id],#faq{scroll-margin-top:132px}.flowgrid{grid-auto-rows:auto!important
     <p class="kicker">07 — お申し込み</p>
     <h2 class="title">診断を申し込む</h2>
     <p class="lead">小さな迷いを、次の改善に。<br>まずは店舗の情報を教えてください。</p>
-    <form id="apply-form" onsubmit="return false" class="card" style="margin-top:30px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px">
+    <form id="apply-form" class="card" style="margin-top:30px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
         <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">店舗名<input required type="text" name="shop_name" placeholder="喫茶 こはく" style="font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff"></label>
         <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">所在地（市区町村まで）<input required type="text" name="location" placeholder="○○県○○市" style="font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff"></label>
@@ -368,9 +369,9 @@ section[id],#faq{scroll-margin-top:132px}.flowgrid{grid-auto-rows:auto!important
         <span>上記のURLは、申込者ご本人または店舗の権限で診断を依頼できるものに限ります（他店の診断は依頼できません）。</span>
       </label>
       <p style="margin:0;font-size:13px;color:var(--ink2)">⚠ SNSや各種アカウントのパスワードは、ここにもメールにも書かないでください。この診断でパスワードは不要です。</p>
-      <button class="btn" type="submit" id="apply-submit" disabled style="align-self:flex-start;opacity:.55;cursor:default">近日受付開始（準備中）</button>
+      <button class="btn" type="submit" id="apply-submit" disabled style="align-self:flex-start;opacity:.55;cursor:default">この内容で申し込む（決済へ進む）</button>
       <p id="apply-error" hidden style="margin:0;font-size:13.5px;color:var(--tomato);font-weight:700"></p>
-      <p style="margin:0;font-size:13px;color:var(--ink2)">1店舗 54,780円（税込）/ お申し込みから7日以内に納品。受付開始まで、もう少しお待ちください。</p>
+      <p style="margin:0;font-size:13px;color:var(--ink2)">1店舗 39,800円（モニター価格・先着3店舗） / お申し込みから7日以内に納品。</p>
     </form>
   </div>
 </section>
@@ -404,6 +405,71 @@ document.getElementById('add-url').addEventListener('click', function(){
   rows.appendChild(input); input.focus();
 });
 
+</script>
+
+<script>
+(function(){
+  var ENDPOINT = 'https://mikke-diagnosis-intake.yoko-968.workers.dev/apply';
+  var form = document.getElementById('apply-form');
+  if (!form) return;
+  var submitBtn = document.getElementById('apply-submit');
+  var errBox = document.getElementById('apply-error');
+  var consent = form.querySelector('input[type="checkbox"]');
+  function setEnabled(){
+    var on = !!(consent && consent.checked);
+    submitBtn.disabled = !on;
+    submitBtn.style.opacity = on ? '1' : '.55';
+    submitBtn.style.cursor = on ? 'pointer' : 'default';
+  }
+  if (consent) consent.addEventListener('change', setEnabled);
+  setEnabled();
+  var addBtn = document.getElementById('add-url');
+  var rows = document.getElementById('url-rows');
+  if (addBtn && rows) addBtn.addEventListener('click', function(){
+    var inputs = rows.querySelectorAll('input[name="urls[]"]');
+    if (inputs.length >= 10) return;
+    var clone = inputs[inputs.length - 1].cloneNode();
+    clone.value = '';
+    clone.required = false;
+    clone.placeholder = 'https://\u2026';
+    rows.appendChild(clone);
+    clone.focus();
+  });
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    errBox.hidden = true;
+    var fd = new FormData(form);
+    var urls = fd.getAll('urls[]').map(function(u){ return String(u || '').trim(); })
+      .filter(function(u){ return u.length > 0; });
+    var notes = String(fd.get('notes') || '').trim();
+    var location = String(fd.get('location') || '').trim();
+    if (location) notes = '\u3010\u6240\u5728\u5730\u3011' + location + (notes ? '\n' + notes : '');
+    var payload = {
+      shop_name: String(fd.get('shop_name') || '').trim(),
+      contact_name: String(fd.get('contact_name') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      urls: urls,
+      notes: notes,
+      plan: 'monitor'
+    };
+    var original = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '\u9001\u4fe1\u4e2d\u2026';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function(res){ return res.json().then(function(data){ return { ok: res.ok, data: data }; }); })
+      .then(function(r){
+        if (r.ok && r.data && r.data.url) { window.location.href = r.data.url; return; }
+        throw new Error('bad response');
+      })
+      .catch(function(){
+        errBox.textContent = '\u9001\u4fe1\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u5c11\u3057\u6642\u9593\u3092\u304a\u3044\u3066\u3001\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002';
+        errBox.hidden = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = original;
+      });
+  });
+})();
 </script>
 </body>
 </html>
