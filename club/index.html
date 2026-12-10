@@ -1095,6 +1095,258 @@
         .honest .staff-img { width: 84px; height: 84px; }
         .hero-lead-list { padding: 16px 16px; font-size: 14.5px; }
       }
+
+      /* ---------- Application form ---------- */
+      .apply-form {
+        max-width: 780px;
+        margin: 30px auto 0;
+        text-align: left;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow-card);
+        padding: 34px 34px 30px;
+      }
+      .apply-form fieldset {
+        margin: 0 0 26px;
+        padding: 0;
+        border: none;
+        min-width: 0;
+      }
+      .apply-form legend,
+      .field > label {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+        padding: 0;
+      }
+      .req, .opt {
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        line-height: 1.4;
+        padding: 2px 9px;
+        border-radius: 999px;
+      }
+      .req { background: var(--tomato-dark); color: var(--card); }
+      .opt { background: var(--sage-soft); color: var(--ink-soft); }
+      .plan-choices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .plan-choice {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        min-height: 88px;
+        padding: 16px 18px;
+        border: 1.5px solid color-mix(in oklch, var(--ink-soft) 55%, var(--card));
+        border-radius: 16px;
+        background: var(--paper);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition-property: border-color, background-color, scale;
+        transition-duration: 150ms;
+        transition-timing-function: ease-out;
+      }
+      .plan-choice:active { scale: 0.99; }
+      .plan-choice:has(input:checked) {
+        border-color: var(--tomato);
+        background: var(--tomato-soft);
+        box-shadow: inset 0 0 0 1px var(--tomato);
+      }
+      .plan-choice:has(input:focus-visible) {
+        outline: 2px solid var(--tomato);
+        outline-offset: 3px;
+      }
+      @media (hover: hover) {
+        .plan-choice:hover { border-color: var(--tomato); }
+      }
+      .plan-choice input[type="radio"] {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 3px 0 0;
+        accent-color: var(--tomato-dark);
+        cursor: pointer;
+      }
+      .plan-choice .pc-name {
+        display: block;
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: 16.5px;
+        line-height: 1.45;
+      }
+      .plan-choice .pc-price {
+        display: block;
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: 21px;
+        line-height: 1.4;
+        color: var(--tomato-dark);
+        font-variant-numeric: tabular-nums;
+      }
+      .plan-choice .pc-note {
+        display: block;
+        font-size: 13px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 16px;
+      }
+      .field { min-width: 0; }
+      .field-wide { grid-column: 1 / -1; }
+      .field > label { margin-bottom: 8px; }
+      .field input,
+      .field textarea {
+        width: 100%;
+        min-height: 52px;
+        padding: 12px 16px;
+        border: 1.5px solid color-mix(in oklch, var(--ink-soft) 55%, var(--card));
+        border-radius: 14px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.6;
+        transition-property: border-color, box-shadow;
+        transition-duration: 150ms;
+        transition-timing-function: ease-out;
+      }
+      .field textarea { min-height: 112px; resize: vertical; }
+      .field input::placeholder,
+      .field textarea::placeholder { color: var(--ink-soft); opacity: 0.75; }
+      .field input:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--tomato);
+        box-shadow: 0 0 0 3px var(--tomato-soft);
+      }
+      .field .hint {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+      .form-notes {
+        margin: 26px 0 0;
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: var(--mustard-soft);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .form-notes ul { margin: 0; padding-left: 1.3em; }
+      .form-notes li::marker { color: var(--tomato-dark); }
+      .consent {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        min-height: 52px;
+        margin-top: 20px;
+        padding: 14px 16px;
+        border: 1.5px solid color-mix(in oklch, var(--ink-soft) 55%, var(--card));
+        border-radius: 16px;
+        background: var(--paper);
+        cursor: pointer;
+        font-size: 14.5px;
+        line-height: 1.7;
+        -webkit-tap-highlight-color: transparent;
+        transition-property: border-color, background-color;
+        transition-duration: 150ms;
+        transition-timing-function: ease-out;
+      }
+      .consent:has(input:checked) {
+        border-color: var(--sage);
+        background: var(--sage-soft);
+      }
+      .consent:has(input:focus-visible) {
+        outline: 2px solid var(--tomato);
+        outline-offset: 3px;
+      }
+      .consent input[type="checkbox"] {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        margin: 2px 0 0;
+        accent-color: var(--sage);
+        cursor: pointer;
+      }
+      .apply-submit {
+        width: 100%;
+        min-height: 58px;
+        margin-top: 24px;
+        font-size: 17px;
+      }
+      .apply-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+      .form-mail-note {
+        margin: 14px 0 0;
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+      .apply-done {
+        max-width: 780px;
+        margin: 24px auto 0;
+        text-align: left;
+        padding: 26px 28px;
+        border: 1.5px solid var(--sage);
+        border-radius: 20px;
+        background: var(--sage-soft);
+      }
+      .apply-done[hidden] { display: none; }
+      .apply-done h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 900;
+        line-height: 1.5;
+      }
+      .apply-done h3:focus { outline: none; }
+      .apply-done .done-ck {
+        flex: none;
+        width: 32px; height: 32px;
+        border-radius: 50%;
+        background: var(--sage);
+        color: var(--card);
+        display: grid;
+        place-items: center;
+      }
+      .apply-done .done-ck svg { width: 17px; height: 17px; }
+      .apply-done p { margin: 0 0 8px; max-width: none; color: var(--ink); font-size: 14.5px; line-height: 1.8; }
+      .apply-done p:last-child { margin-bottom: 0; }
+      .apply-done .done-summary {
+        margin: 14px 0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--card);
+        font-size: 14px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .apply-done:not([hidden]) { animation: rise 300ms ease-out both; }
+      }
+      @media (max-width: 680px) {
+        .apply-form { padding: 26px 20px 24px; border-radius: 20px; }
+        .plan-choices, .field-grid { grid-template-columns: 1fr; }
+        .plan-choice { min-height: 0; padding: 15px 16px; }
+        .apply-done { padding: 22px 20px; }
+      }
     </style>
   </head>
   <body>
@@ -1408,21 +1660,113 @@
         </div>
       </section>
 
-      <!-- ===== CTA ===== -->
+      <!-- ===== 申し込みフォーム ===== -->
       <div class="cta" id="contact">
         <span class="sec-mark" aria-hidden="true"></span>
         <h2>申し込みフォーム</h2>
         <p>
-          みっけクラブへの申し込みは、メールで受け付けています。ご希望のプランを添えてご連絡ください。折り返し、入会のご案内をお送りします。
+          ご希望のプランを選び、下記にご記入のうえ送信してください。折り返し、入会とお支払いのご案内をお送りします。
         </p>
-        <a
-          class="btn btn-primary"
-          href="mailto:contact@mikkeworks.com?subject=%E3%81%BF%E3%81%A3%E3%81%91%E3%82%AF%E3%83%A9%E3%83%96%E3%81%AE%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF%E5%B8%8C%E6%9C%9B"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
-          メールで申し込む
-        </a>
-        <p class="mail">メールアドレス：<a href="mailto:contact@mikkeworks.com">contact@mikkeworks.com</a></p>
+
+        <form class="apply-form" id="apply-form" action="mailto:contact@mikkeworks.com" method="post" enctype="text/plain">
+          <fieldset>
+            <legend>プランを選んでください<span class="req">必須</span></legend>
+            <div class="plan-choices">
+              <label class="plan-choice">
+                <input type="radio" name="plan" value="セルフプラン（月払い）月4,800円" required />
+                <span>
+                  <span class="pc-name">セルフプラン・月払い</span>
+                  <span class="pc-price">月4,800円</span>
+                  <span class="pc-note">自分のペースで進めたい方へ</span>
+                </span>
+              </label>
+              <label class="plan-choice">
+                <input type="radio" name="plan" value="セルフプラン（年払い）年52,800円" />
+                <span>
+                  <span class="pc-name">セルフプラン・年払い</span>
+                  <span class="pc-price">年52,800円</span>
+                  <span class="pc-note">1か月分お得</span>
+                </span>
+              </label>
+              <label class="plan-choice">
+                <input type="radio" name="plan" value="見守りプラン（月払い）月9,800円" />
+                <span>
+                  <span class="pc-name">見守りプラン・月払い</span>
+                  <span class="pc-price">月9,800円</span>
+                  <span class="pc-note">毎月の店内チェック付き</span>
+                </span>
+              </label>
+              <label class="plan-choice">
+                <input type="radio" name="plan" value="見守りプラン（年払い）年107,800円" />
+                <span>
+                  <span class="pc-name">見守りプラン・年払い</span>
+                  <span class="pc-price">年107,800円</span>
+                  <span class="pc-note">毎月の店内チェック付き・1か月分お得</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field field-wide">
+              <label for="f-shop">店名<span class="req">必須</span></label>
+              <input id="f-shop" name="shop" type="text" autocomplete="organization" placeholder="例）みっけ食堂" required />
+            </div>
+            <div class="field">
+              <label for="f-name">担当者名<span class="req">必須</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="例）山田 花子" required />
+            </div>
+            <div class="field">
+              <label for="f-tel">電話番号<span class="req">必須</span></label>
+              <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-0000-0000" required />
+            </div>
+            <div class="field field-wide">
+              <label for="f-email">メールアドレス<span class="req">必須</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例）you@example.com" required />
+              <p class="hint">入会のご案内をこのアドレスへお送りします。</p>
+            </div>
+            <div class="field field-wide">
+              <label for="f-url">お店のURL<span class="opt">任意</span></label>
+              <input id="f-url" name="url" type="url" autocomplete="url" inputmode="url" placeholder="例）https://example.com／SNSやGoogleマップのURLでもOK" />
+            </div>
+            <div class="field field-wide">
+              <label for="f-note">備考<span class="opt">任意</span></label>
+              <textarea id="f-note" name="note" rows="4" placeholder="気になっていること、質問などがあればご記入ください"></textarea>
+            </div>
+          </div>
+
+          <div class="form-notes">
+            <ul>
+              <li>表示価格はすべて<strong>お支払い総額</strong>です。<strong>インボイス（適格請求書）は発行できません。</strong></li>
+              <li>途中で自動更新を止めても、日割り・月割りの返金はありません。お支払い済みの期間は、会員特典と利用可能なポイントを使えます。</li>
+            </ul>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="f-consent" name="consent" required />
+            <span>上記の注意事項（価格は総額表示・インボイスは発行できないこと、途中解約時の返金がないこと）を確認し、同意します。<span class="req">必須</span></span>
+          </label>
+
+          <button class="btn btn-primary apply-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+            この内容で申し込む
+          </button>
+          <p class="form-mail-note">
+            送信ボタンを押すと、入力内容を入れたメールが開きます。メールアプリで「送信」を押すと申し込みが完了します。<br />
+            直接メールでも受け付けています：<a href="mailto:contact@mikkeworks.com">contact@mikkeworks.com</a>
+          </p>
+        </form>
+
+        <div class="apply-done" id="apply-done" hidden role="status">
+          <h3 id="apply-done-h" tabindex="-1">
+            <span class="done-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            お申し込みを受け付けました
+          </h3>
+          <p>入力内容を入れたメールを開きました。<strong>メールアプリで「送信」を押すと、申し込みが完了します。</strong></p>
+          <p>メールが開かなかった場合は、下記の内容を <a href="mailto:contact@mikkeworks.com">contact@mikkeworks.com</a> へお送りください。</p>
+          <div class="done-summary" id="apply-summary"></div>
+          <p>送信後、折り返し入会とお支払いのご案内をお送りします。</p>
+        </div>
       </div>
 
       <footer>
@@ -1433,6 +1777,53 @@
         </nav>
       </footer>
     </main>
+    <script>
+      (function () {
+        var form = document.getElementById("apply-form");
+        if (!form) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+
+          function val(id) {
+            var el = document.getElementById(id);
+            return el ? el.value.trim() : "";
+          }
+          var planEl = form.querySelector('input[name="plan"]:checked');
+          var lines = [
+            "みっけクラブへの申し込み",
+            "",
+            "【プラン】" + (planEl ? planEl.value : ""),
+            "【店名】" + val("f-shop"),
+            "【担当者名】" + val("f-name"),
+            "【メールアドレス】" + val("f-email"),
+            "【電話番号】" + val("f-tel"),
+            "【お店のURL】" + (val("f-url") || "（未記入）"),
+            "【備考】" + (val("f-note") || "（未記入）"),
+            "",
+            "※注意事項（価格は総額表示・インボイスは発行できないこと、途中解約時の返金がないこと）に同意済み",
+          ];
+          var body = lines.join("\n");
+          var subject = "みっけクラブ申し込み：" + val("f-shop");
+
+          var done = document.getElementById("apply-done");
+          var summary = document.getElementById("apply-summary");
+          if (summary) summary.textContent = body;
+          if (done) {
+            done.hidden = false;
+            done.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+            var heading = document.getElementById("apply-done-h");
+            if (heading) heading.focus({ preventScroll: true });
+          }
+
+          window.location.href =
+            "mailto:contact@mikkeworks.com?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(body);
+        });
+      })();
+    </script>
     <script src="https://mikke-annotations.yoko-968.workers.dev/annotate.js" defer></script>
   </body>
 </html>
