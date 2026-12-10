@@ -1490,11 +1490,15 @@
         .plan-choice .pc-price { font-size: 27px; }
       }
 
-      /* Comparison table: neutral base, plan colours in header text only,
-         tomato reserved for the watch-plan differences (2026-12-11) */
-      .compare thead th:nth-child(2) { color: var(--sage-dark); }
-      .compare thead th:nth-child(3) { color: var(--tomato-dark); }
-      .compare tbody tr:nth-child(even) > * { background: color-mix(in oklch, var(--paper) 55%, var(--card)); }
+      /* Comparison table: fully neutral except the two watch-plan
+         difference cells, which alone carry tomato (2026-12-11) */
+      .compare thead th { background: transparent; color: var(--ink); }
+      .compare tbody tr:nth-child(even) > * { background: transparent; }
+      .compare tbody tr.difference td:last-child {
+        background: var(--tomato-soft);
+        color: var(--tomato-dark);
+        font-weight: 700;
+      }
 
       /* ---------- Official illustrations (2026-12-10) ---------- */
       /* transparent artwork: no image outline (better-ui) */
