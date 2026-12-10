@@ -1606,6 +1606,85 @@
         .ticket-box img { width: 104px; }
         .honest .staff-img { width: 96px; height: 96px; }
       }
+
+      /* ---------- Plan choices: plan columns, cycle rows (2026-12-11) ---------- */
+      /* Left column = self plan, right column = watch plan;
+         monthly / annual stack vertically inside each column. */
+      .plan-choices {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 14px;
+        row-gap: 18px;
+        padding-top: 0;
+        align-items: stretch;
+      }
+      .pc-col-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: center;
+        gap: 2px 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .pc-head-self { background: var(--sage-soft); }
+      .pc-head-watch { background: var(--tomato-soft); }
+      .pc-col-head .pc-plan-name {
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: 19px;
+      }
+      .pc-head-self .pc-plan-name { color: var(--sage-dark); }
+      .pc-head-watch .pc-plan-name { color: var(--tomato-dark); }
+      .pc-col-head .pc-plan-sub {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+      .plan-choice .pc-soutenken {
+        color: var(--tomato-dark);
+        font-weight: 900;
+      }
+      .pc-footnote {
+        margin: 12px 0 0;
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+      .pc-footnote a { font-weight: 700; }
+      @media (max-width: 680px) {
+        /* keep the two plan columns on phones; shrink type instead of stacking */
+        .plan-choices {
+          grid-template-columns: 1fr 1fr;
+          column-gap: 10px;
+          row-gap: 16px;
+        }
+        .pc-col-head {
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0;
+          padding: 10px 6px;
+          border-radius: 12px;
+        }
+        .pc-col-head .pc-plan-name { font-size: 16px; }
+        .pc-col-head .pc-plan-sub { font-size: 12px; }
+        .plan-choice { padding: 14px 12px 12px; border-radius: 14px; }
+        .plan-choice input[type="radio"] {
+          top: 12px;
+          right: 12px;
+          width: 22px;
+          height: 22px;
+        }
+        .plan-choice input[type="radio"]::before { width: 12px; height: 12px; }
+        .pc-top { padding-right: 28px; margin-bottom: 4px; }
+        .pc-cycle { font-size: 11.5px; padding: 2px 9px; }
+        .plan-choice .pc-price { font-size: clamp(16.5px, 5.2vw, 21px); white-space: nowrap; }
+        .pc-per { font-size: 12px; }
+        .plan-choice .pc-note { font-size: 12.5px; line-height: 1.6; }
+        .pc-badge { top: -11px; left: 12px; font-size: 12px; padding: 3px 12px; }
+      }
     </style>
   </head>
   <body>
@@ -1943,33 +2022,41 @@
           <fieldset>
             <legend>プランを選んでください<span class="req">必須</span></legend>
             <div class="plan-choices">
+              <div class="pc-col-head pc-head-self">
+                <span class="pc-plan-name">セルフプラン</span>
+                <span class="pc-plan-sub">自分でチェック</span>
+              </div>
+              <div class="pc-col-head pc-head-watch">
+                <span class="pc-plan-name">見守りプラン</span>
+                <span class="pc-plan-sub">みっけがチェック</span>
+              </div>
               <label class="plan-choice pc-self">
-                <input type="radio" name="plan" value="セルフプラン（月払い）月4,800円" required />
-                <span class="pc-top"><span class="pc-name">セルフプラン</span><span class="pc-cycle">月払い</span></span>
+                <input type="radio" name="plan" value="セルフプラン（月払い）月4,800円" aria-label="セルフプラン（自分でチェック）月払い 月4,800円" required />
+                <span class="pc-top"><span class="pc-cycle">月払い</span></span>
                 <span class="pc-price">4,800円<span class="pc-per">／月</span></span>
                 <span class="pc-note">自分のペースで進めたい方へ</span>
               </label>
-              <label class="plan-choice pc-self">
-                <input type="radio" name="plan" value="セルフプラン（年払い）年52,800円" />
-                <span class="pc-top"><span class="pc-name">セルフプラン</span><span class="pc-cycle pc-cycle-annual">年払い</span></span>
-                <span class="pc-price">52,800円<span class="pc-per">／年</span></span>
-                <span class="pc-note"><span class="pc-save">1か月分お得</span>・自分のペースで進めたい方へ</span>
-              </label>
               <label class="plan-choice pc-watch">
-                <input type="radio" name="plan" value="見守りプラン（月払い）月9,800円" />
-                <span class="pc-badge">おすすめ</span>
-                <span class="pc-top"><span class="pc-name">見守りプラン</span><span class="pc-cycle">月払い</span></span>
+                <input type="radio" name="plan" value="見守りプラン（月払い）月9,800円" aria-label="見守りプラン（みっけがチェック）月払い 月9,800円" />
+                <span class="pc-top"><span class="pc-cycle">月払い</span></span>
                 <span class="pc-price">9,800円<span class="pc-per">／月</span></span>
-                <span class="pc-note">毎月の店内チェック付き・総点検はポイントで無料に</span>
+                <span class="pc-note">毎月の店内チェック付き</span>
+              </label>
+              <label class="plan-choice pc-self">
+                <input type="radio" name="plan" value="セルフプラン（年払い）年52,800円" aria-label="セルフプラン（自分でチェック）年払い 年52,800円" />
+                <span class="pc-top"><span class="pc-cycle pc-cycle-annual">年払い</span></span>
+                <span class="pc-price">52,800円<span class="pc-per">／年</span></span>
+                <span class="pc-note"><span class="pc-save">1か月分お得</span>・<span class="pc-soutenken">総点検半額</span>※</span>
               </label>
               <label class="plan-choice pc-watch">
-                <input type="radio" name="plan" value="見守りプラン（年払い）年107,800円" />
+                <input type="radio" name="plan" value="見守りプラン（年払い）年107,800円" aria-label="見守りプラン（みっけがチェック）年払い 年107,800円" />
                 <span class="pc-badge">おすすめ</span>
-                <span class="pc-top"><span class="pc-name">見守りプラン</span><span class="pc-cycle pc-cycle-annual">年払い</span></span>
+                <span class="pc-top"><span class="pc-cycle pc-cycle-annual">年払い</span></span>
                 <span class="pc-price">107,800円<span class="pc-per">／年</span></span>
-                <span class="pc-note">毎月の店内チェック付き・<span class="pc-save">1か月分お得</span></span>
+                <span class="pc-note"><span class="pc-save">1か月分お得</span>・<span class="pc-soutenken">総点検無料</span>※</span>
               </label>
             </div>
+            <p class="pc-footnote">※総点検半額・無料は、ポイントを全部使用した場合です。詳細は<a href="#pointsystem">ポイントシステム</a>をご覧ください。</p>
           </fieldset>
 
           <div class="field-grid">
