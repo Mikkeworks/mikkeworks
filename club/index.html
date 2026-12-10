@@ -576,7 +576,7 @@
       .compare th, .compare td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: center; line-height: 1.55; overflow-wrap: anywhere; }
       .compare th:first-child { text-align: left; width: 52%; padding-left: 14px; }
       .compare tbody tr:last-child > * { border-bottom: 0; }
-      .compare .difference td:last-child { color: var(--tomato-dark); background: var(--tomato-soft); }
+      .compare .difference td:last-child { color: var(--tomato-dark); font-weight: 700; }
       .compare .difference:last-child td:last-child { border-radius: 0 0 14px 0; }
       .separate, .point-micro { font-size: 14px; color: var(--ink-soft); }
       .point-steps, .example-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
@@ -897,7 +897,7 @@
 
       .compare-wrap {
         margin-top: 26px;
-        border: 2px solid var(--tomato);
+        border: 1px solid var(--line);
         border-radius: 20px;
         padding: 20px 20px 10px;
         background: var(--card);
@@ -916,8 +916,9 @@
         line-height: 1.45;
       }
       .compare-badge {
-        background: var(--tomato-dark);
-        color: var(--card);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
         font-family: "Zen Maru Gothic", sans-serif;
         font-weight: 700;
         font-size: 12.5px;
@@ -925,7 +926,7 @@
         border-radius: 999px;
       }
       .compare-wrap .compare { margin-top: 14px; }
-      .compare thead th { background: var(--tomato-soft); }
+      .compare thead th { background: var(--paper); }
       .compare thead th:first-child { border-radius: 14px 0 0 0; }
       .compare thead th:last-child { border-radius: 0 14px 0 0; }
 
@@ -1489,11 +1490,11 @@
         .plan-choice .pc-price { font-size: 27px; }
       }
 
-      /* Pin 2: comparison table, alternating rows + plan colour headers */
-      .compare thead th:nth-child(2) { background: var(--sage-soft); color: var(--sage-dark); }
-      .compare thead th:nth-child(3) { background: var(--tomato-soft); color: var(--tomato-dark); }
-      .compare tbody tr:nth-child(even) > * { background: color-mix(in oklch, var(--sage-soft) 45%, var(--card)); }
-      .compare tbody tr.difference td:last-child { background: var(--tomato-soft); }
+      /* Comparison table: neutral base, plan colours in header text only,
+         tomato reserved for the watch-plan differences (2026-12-11) */
+      .compare thead th:nth-child(2) { color: var(--sage-dark); }
+      .compare thead th:nth-child(3) { color: var(--tomato-dark); }
+      .compare tbody tr:nth-child(even) > * { background: color-mix(in oklch, var(--paper) 55%, var(--card)); }
 
       /* ---------- Official illustrations (2026-12-10) ---------- */
       /* transparent artwork: no image outline (better-ui) */
