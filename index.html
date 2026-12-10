@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>MIKKEworks — 「見つける」を、揃える。</title>
+<title>MIKKEworks — 「見つける」を、つくる。</title>
 <meta name="description" content="お店や事業の魅力を、見つけてもらえる形に。MIKKEworksは、紹介動画やSNS向け動画の制作と、小さなお店の忙しい店主さんを支援する月額制「みっけクラブ」、店舗チェック診断「みっけチェック」を手がけています。毎月ひとつ直す。貯めたポイントで、お店全体も総点検。" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,10 +65,12 @@
   .hero-inner{position:relative;padding:120px 20px 0;max-width:1240px;margin:0 auto;width:100%}
   .hero-en{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.06em;font-size:clamp(13px,2.4vw,16px);text-transform:uppercase;color:#f5c877;display:flex;align-items:center;gap:12px}
   .hero-en::before{content:"";width:42px;height:1px;background:#f5c877;display:inline-block}
-  h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(44px,9.2vw,104px);line-height:1.14;margin:18px 0 8px;letter-spacing:.02em}
+  h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(34px,10.5vw,104px);line-height:1.22;margin:18px 0 8px;letter-spacing:.02em;width:fit-content;max-width:100%}
   h1 .line{display:block;overflow:hidden}
   /* better-motion: staged entrance — 300ms ease-out, 100ms stagger, 12px + blur(4px); hidden state in `from` so no-JS/no-animation stays visible */
-  h1 .line span{display:inline-block;animation:hero-rise 450ms cubic-bezier(0.2,0,0,1) both}
+  h1 .line span{display:block;white-space:nowrap;animation:hero-rise 450ms cubic-bezier(0.2,0,0,1) both}
+  /* 2行目は字間を少し開けて、1行目とのバランスを取る */
+  h1 .line:nth-child(2) span{letter-spacing:.18em}
   h1 .line:nth-child(2) span{animation-delay:100ms}
   h1 em{font-style:normal;color:#f0ad4a}
   @keyframes hero-rise{from{opacity:0;transform:translateY(110%)}}
@@ -348,7 +350,7 @@
     <p class="hero-en">Video Production · Mikke Club · Mikke Check — Japan / Malaysia</p>
     <h1>
       <span class="line"><span>「見つける」を、</span></span>
-      <span class="line"><span><em>揃える。</em></span></span>
+      <span class="line"><span><em>つくる。</em></span></span>
     </h1>
     <p class="hero-sub">お店や事業の魅力を、見つけてもらえる形に。MIKKEworksは、紹介動画やSNS向け動画の制作と、小さなお店の忙しい店主さんを支援する月額制「みっけクラブ」、店舗チェック診断「みっけチェック」を手がけています。</p>
     <div class="hero-cta">
@@ -687,5 +689,6 @@
   onScroll();
 })();
 </script>
+<script src="https://mikke-annotations.yoko-968.workers.dev/annotate.js" defer></script>
 </body>
 </html>
