@@ -1685,6 +1685,51 @@
         .plan-choice .pc-note { font-size: 12.5px; line-height: 1.6; }
         .pc-badge { top: -11px; left: 12px; font-size: 12px; padding: 3px 12px; }
       }
+
+      /* ---------- Required 3 fields first, optional below (2026-12-11) ---------- */
+      .optional-divider {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 30px 0 22px;
+        text-align: center;
+      }
+      .optional-divider::before,
+      .optional-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      .optional-divider .od-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        line-height: 1.5;
+      }
+      .optional-divider .od-label {
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .optional-divider .od-sub {
+        font-size: 12.5px;
+        color: var(--ink-soft);
+      }
+      .cta p.apply-easy {
+        display: inline-block;
+        margin: 2px auto 14px;
+        padding: 8px 22px;
+        border-radius: 999px;
+        background: var(--mustard-soft);
+        color: var(--tomato-dark);
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: clamp(15.5px, 3.4vw, 18px);
+        line-height: 1.55;
+        max-width: 100%;
+      }
     </style>
   </head>
   <body>
@@ -2014,8 +2059,9 @@
       <div class="cta" id="contact">
         <span class="sec-mark" aria-hidden="true"></span>
         <h2>申し込みフォーム</h2>
+        <p class="apply-easy">入力は3つだけ。プランを選んで、送信するだけです</p>
         <p>
-          ご希望のプランを選び、下記にご記入のうえ送信してください。折り返し、入会とお支払いのご案内をお送りします。
+          店名・担当者名・メールアドレスをご記入ください。折り返し、入会とお支払いのご案内をお送りします。
         </p>
 
         <form class="apply-form" id="apply-form" action="mailto:contact@mikkeworks.com" method="post" enctype="text/plain">
@@ -2060,7 +2106,7 @@
           </fieldset>
 
           <div class="field-grid">
-            <div class="field field-wide">
+            <div class="field">
               <label for="f-shop">店名<span class="req">必須</span></label>
               <input id="f-shop" name="shop" type="text" autocomplete="organization" placeholder="例）みっけ食堂" required />
             </div>
@@ -2068,18 +2114,29 @@
               <label for="f-name">担当者名<span class="req">必須</span></label>
               <input id="f-name" name="name" type="text" autocomplete="name" placeholder="例）山田 花子" required />
             </div>
-            <div class="field">
-              <label for="f-tel">電話番号<span class="req">必須</span></label>
-              <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-0000-0000" required />
-            </div>
             <div class="field field-wide">
               <label for="f-email">メールアドレス<span class="req">必須</span></label>
               <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例）you@example.com" required />
               <p class="hint">入会のご案内をこのアドレスへお送りします。</p>
             </div>
-            <div class="field field-wide">
+          </div>
+
+          <p class="optional-divider">
+            <span class="od-text">
+              <span class="od-label">以下任意</span>
+              <span class="od-sub">書かなくても申し込めます</span>
+            </span>
+          </p>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-tel">電話番号<span class="opt">任意</span></label>
+              <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-0000-0000" />
+            </div>
+            <div class="field">
               <label for="f-url">お店のURL<span class="opt">任意</span></label>
-              <input id="f-url" name="url" type="url" autocomplete="url" inputmode="url" placeholder="例）https://example.com／SNSやGoogleマップのURLでもOK" />
+              <input id="f-url" name="url" type="url" autocomplete="url" inputmode="url" placeholder="例）https://example.com" />
+              <p class="hint">SNSやGoogleマップのURLでもOKです。</p>
             </div>
             <div class="field field-wide">
               <label for="f-note">備考<span class="opt">任意</span></label>
@@ -2101,7 +2158,7 @@
 
           <button class="btn btn-primary apply-submit" type="submit">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
-            この内容で申し込む
+            申し込む
           </button>
           <p class="form-mail-note">
             送信ボタンを押すと、入力内容を入れたメールが開きます。メールアプリで「送信」を押すと申し込みが完了します。<br />
@@ -2149,7 +2206,7 @@
             "【店名】" + val("f-shop"),
             "【担当者名】" + val("f-name"),
             "【メールアドレス】" + val("f-email"),
-            "【電話番号】" + val("f-tel"),
+            "【電話番号】" + (val("f-tel") || "（未記入）"),
             "【お店のURL】" + (val("f-url") || "（未記入）"),
             "【備考】" + (val("f-note") || "（未記入）"),
             "",
