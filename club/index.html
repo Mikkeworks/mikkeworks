@@ -1170,12 +1170,54 @@
         .plan-choice:hover { border-color: var(--tomato); }
       }
       .plan-choice input[type="radio"] {
-        flex: none;
-        width: 22px;
-        height: 22px;
-        margin: 3px 0 0;
-        accent-color: var(--tomato-dark);
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 28px;
+        height: 28px;
+        margin: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--card);
+        display: grid;
+        place-items: center;
         cursor: pointer;
+        transition-property: background-color, border-color, scale;
+        transition-duration: 150ms;
+        transition-timing-function: ease-out;
+      }
+      .plan-choice input[type="radio"]::before {
+        content: "";
+        width: 15px;
+        height: 15px;
+        background: #fff8f0;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        scale: 0;
+        transition-property: scale;
+        transition-duration: 150ms;
+        transition-timing-function: ease-out;
+      }
+      .plan-choice input[type="radio"]:checked { scale: 1.08; }
+      .plan-choice input[type="radio"]:checked::before { scale: 1; }
+      .plan-choice.pc-self input[type="radio"]:checked {
+        background: var(--sage);
+        border-color: var(--sage);
+      }
+      .plan-choice.pc-watch input[type="radio"]:checked {
+        background: var(--tomato);
+        border-color: var(--tomato);
+      }
+      .plan-choice.pc-self:has(input:checked) {
+        border-color: var(--sage);
+        background: var(--sage-soft);
+        box-shadow: inset 0 0 0 1px var(--sage);
+      }
+      .plan-choice.pc-watch:has(input:checked) {
+        border-color: var(--tomato);
+        background: var(--tomato-soft);
+        box-shadow: inset 0 0 0 1px var(--tomato);
       }
       .plan-choice .pc-name {
         display: block;
@@ -1393,6 +1435,132 @@
         /* widen the diagram toward the band edges so its text stays readable */
         .route-fig { margin-inline: -12px; padding: 6px; border-radius: 21px; }
       }
+
+      /* ---------- Annotation round 2 (2026-12-10) ---------- */
+      :root { --sage-dark: #4c6b42; }
+      @media (prefers-color-scheme: dark) {
+        :root { --sage-dark: #b7d3a8; }
+      }
+
+      /* Pin 5: soutenken in plan cards, simple half / free contrast */
+      .plan-soutenken .ttl .hl-half,
+      .plan-soutenken .ttl .hl-free {
+        font-size: 1.45em;
+        color: var(--tomato-dark);
+        padding: 0 2px;
+      }
+      .plan-soutenken-watch {
+        background: var(--tomato-soft);
+        border: 2px solid var(--tomato);
+      }
+      .plan-soutenken .note a { font-weight: 700; }
+
+      /* Pin 1: monitor campaign in tomato */
+      .single .price-box {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 18px;
+        padding: 22px 24px;
+      }
+      .single .price-box .label {
+        color: var(--tomato-dark);
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-size: 16px;
+        font-weight: 900;
+        opacity: 1;
+      }
+      .single .price-box .yen { color: var(--tomato); }
+      @media (prefers-color-scheme: dark) {
+        .single .price-box .yen { color: var(--tomato-dark); }
+      }
+      .single .price-box .price-sub { color: var(--ink-soft); opacity: 1; }
+      .single .price-box .btn { background: var(--tomato-dark); color: var(--card); }
+      @media (hover: hover) {
+        .single .price-box .btn:hover { background: var(--tomato); color: #fff8f0; }
+      }
+
+      /* Pin 2: plan choice cards (reference: card form + colour coding) */
+      .plan-choices { gap: 14px; padding-top: 10px; }
+      .plan-choice {
+        position: relative;
+        display: block;
+        min-height: 0;
+        padding: 20px 20px 18px;
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        background: var(--card);
+      }
+      .plan-choice.pc-self { background: color-mix(in oklch, var(--sage-soft) 55%, var(--card)); }
+      .plan-choice.pc-watch { background: color-mix(in oklch, var(--tomato-soft) 55%, var(--card)); }
+      .plan-choice:has(input:focus-visible) {
+        outline: 3px solid var(--mustard);
+        outline-offset: 3px;
+      }
+      @media (hover: hover) {
+        .plan-choice.pc-self:hover { border-color: var(--sage); }
+        .plan-choice.pc-watch:hover { border-color: var(--tomato); }
+      }
+      .pc-badge {
+        position: absolute;
+        top: -13px;
+        left: 18px;
+        background: var(--tomato-dark);
+        color: var(--card);
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: 13px;
+        line-height: 1.4;
+        padding: 4px 16px;
+        border-radius: 999px;
+        box-shadow: 0 2px 6px oklch(0 0 0 / 0.15);
+      }
+      .pc-top {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-right: 36px;
+        margin-bottom: 6px;
+      }
+      .plan-choice .pc-name { display: inline; font-size: 17px; }
+      .pc-self .pc-name { color: var(--sage-dark); }
+      .pc-watch .pc-name { color: var(--tomato-dark); }
+      .pc-cycle {
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.4;
+        padding: 2px 10px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        color: var(--ink-soft);
+      }
+      .pc-cycle-annual {
+        border-color: var(--mustard);
+        background: var(--mustard-soft);
+        color: var(--ink);
+      }
+      .plan-choice .pc-price {
+        display: block;
+        font-size: 30px;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+      .pc-self .pc-price { color: var(--sage-dark); }
+      .pc-watch .pc-price { color: var(--tomato-dark); }
+      .pc-per { font-size: 15px; font-weight: 700; }
+      .plan-choice .pc-note { display: block; margin-top: 4px; font-size: 13.5px; }
+      .pc-note .pc-save { color: var(--tomato-dark); font-weight: 700; }
+      @media (max-width: 680px) {
+        .plan-choice { padding: 18px 18px 16px; }
+        .plan-choice .pc-price { font-size: 27px; }
+      }
+
+      /* Pin 2: comparison table, alternating rows + plan colour headers */
+      .compare thead th:nth-child(2) { background: var(--sage-soft); color: var(--sage-dark); }
+      .compare thead th:nth-child(3) { background: var(--tomato-soft); color: var(--tomato-dark); }
+      .compare tbody tr:nth-child(even) > * { background: color-mix(in oklch, var(--sage-soft) 45%, var(--card)); }
+      .compare tbody tr.difference td:last-child { background: var(--tomato-soft); }
     </style>
   </head>
   <body>
@@ -1437,7 +1605,7 @@
    <p class="choice">投稿するだけのテンプレートで、自分のペースで片づける</p>
    <div class="price"><span class="yen">4,800円</span><span class="per">／月</span></div>
    <p class="price-annual">年払いなら年52,800円（1か月分お得）</p>
-   <div class="plan-soutenken"><span class="ttl">1年後に、総点検を受けられます</span>12か月で12P貯まります。総点検は24Pなので、足りない分24,900円（通常の診断料の半額）を足せば、お店全体の総点検を受けられます。<span class="note">※ポイントを全部使用した場合、その分、総点検に必要なポイントが不足します。不足分は1Pにつき2,075円で補えます。</span></div>
+   <div class="plan-soutenken"><span class="ttl">ポイント使用で、総点検が<span class="hl-half">半額</span>に</span>12か月で12P貯まります。総点検（24P）は、現金24,900円を足せば受けられます。<span class="note">※ポイントを全部使用した場合。詳細は下の<a href="#pointsystem">ポイントシステム</a>をご覧ください。</span></div>
   </article>
   <article class="plan plan-option"><span class="plan-tag">写真を送るだけで見てもらいたい方へ</span>
    <h3>見守りプラン</h3>
@@ -1445,7 +1613,7 @@
    <div class="price"><span class="yen">9,800円</span><span class="per">／月</span></div>
    <p class="price-note">セルフプラン4,800円 ＋ 店内チェック5,000円</p>
    <p class="price-annual">年払いなら年107,800円（1か月分お得）</p>
-   <div class="plan-soutenken"><span class="ttl">1年後に、総点検を受けられます</span>12か月で24P貯まるので、ポイントだけでお店全体の総点検（24P）を受けられます。総点検時の追加支払いは0円です。<span class="note">※ポイントを全部使用した場合、その分、総点検に必要なポイントが不足します。不足分は1Pにつき2,075円で補えます。</span></div>
+   <div class="plan-soutenken plan-soutenken-watch"><span class="ttl">ポイント使用で、総点検が<span class="hl-free">無料</span>に</span>12か月で24P貯まるので、ポイントだけで総点検（24P）を受けられます。追加支払いは0円です。<span class="note">※ポイントを全部使用した場合。詳細は下の<a href="#pointsystem">ポイントシステム</a>をご覧ください。</span></div>
   </article>
  </div>
  <div class="compare-wrap">
@@ -1724,37 +1892,31 @@
           <fieldset>
             <legend>プランを選んでください<span class="req">必須</span></legend>
             <div class="plan-choices">
-              <label class="plan-choice">
+              <label class="plan-choice pc-self">
                 <input type="radio" name="plan" value="セルフプラン（月払い）月4,800円" required />
-                <span>
-                  <span class="pc-name">セルフプラン・月払い</span>
-                  <span class="pc-price">月4,800円</span>
-                  <span class="pc-note">自分のペースで進めたい方へ</span>
-                </span>
+                <span class="pc-top"><span class="pc-name">セルフプラン</span><span class="pc-cycle">月払い</span></span>
+                <span class="pc-price">4,800円<span class="pc-per">／月</span></span>
+                <span class="pc-note">自分のペースで進めたい方へ</span>
               </label>
-              <label class="plan-choice">
+              <label class="plan-choice pc-self">
                 <input type="radio" name="plan" value="セルフプラン（年払い）年52,800円" />
-                <span>
-                  <span class="pc-name">セルフプラン・年払い</span>
-                  <span class="pc-price">年52,800円</span>
-                  <span class="pc-note">1か月分お得</span>
-                </span>
+                <span class="pc-top"><span class="pc-name">セルフプラン</span><span class="pc-cycle pc-cycle-annual">年払い</span></span>
+                <span class="pc-price">52,800円<span class="pc-per">／年</span></span>
+                <span class="pc-note"><span class="pc-save">1か月分お得</span>・自分のペースで進めたい方へ</span>
               </label>
-              <label class="plan-choice">
+              <label class="plan-choice pc-watch">
                 <input type="radio" name="plan" value="見守りプラン（月払い）月9,800円" />
-                <span>
-                  <span class="pc-name">見守りプラン・月払い</span>
-                  <span class="pc-price">月9,800円</span>
-                  <span class="pc-note">毎月の店内チェック付き</span>
-                </span>
+                <span class="pc-badge">おすすめ</span>
+                <span class="pc-top"><span class="pc-name">見守りプラン</span><span class="pc-cycle">月払い</span></span>
+                <span class="pc-price">9,800円<span class="pc-per">／月</span></span>
+                <span class="pc-note">毎月の店内チェック付き・総点検はポイントで無料に</span>
               </label>
-              <label class="plan-choice">
+              <label class="plan-choice pc-watch">
                 <input type="radio" name="plan" value="見守りプラン（年払い）年107,800円" />
-                <span>
-                  <span class="pc-name">見守りプラン・年払い</span>
-                  <span class="pc-price">年107,800円</span>
-                  <span class="pc-note">毎月の店内チェック付き・1か月分お得</span>
-                </span>
+                <span class="pc-badge">おすすめ</span>
+                <span class="pc-top"><span class="pc-name">見守りプラン</span><span class="pc-cycle pc-cycle-annual">年払い</span></span>
+                <span class="pc-price">107,800円<span class="pc-per">／年</span></span>
+                <span class="pc-note">毎月の店内チェック付き・<span class="pc-save">1か月分お得</span></span>
               </label>
             </div>
           </fieldset>
