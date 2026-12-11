@@ -1700,6 +1700,44 @@
         line-height: 1.55;
         max-width: 100%;
       }
+
+      /* ---------- Voice form (questions / wishes) ---------- */
+      .voice { text-align: center; }
+      .voice h2 {
+        margin: 0 0 12px;
+        font-size: clamp(22px, 4.2vw, 30px);
+        font-weight: 900;
+        line-height: 1.5;
+        text-wrap: balance;
+      }
+      .voice p.voice-easy {
+        display: inline-block;
+        margin: 2px auto 14px;
+        padding: 8px 22px;
+        border-radius: 999px;
+        background: var(--sage-soft);
+        color: var(--sage-dark);
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: clamp(15.5px, 3.4vw, 18px);
+        line-height: 1.55;
+        max-width: 100%;
+      }
+      .voice-lead {
+        margin: 0 auto;
+        max-width: 38em;
+        color: var(--ink-soft);
+        font-size: 15px;
+      }
+      .voice-form .field textarea { min-height: 140px; }
+      .voice-form .field-grid { margin-top: 20px; }
+      .voice .btn-primary { background: var(--sage-dark); color: var(--card); }
+      @media (hover: hover) {
+        .voice .btn-primary:hover { background: var(--sage); color: #fff8f0; }
+      }
+      @media (prefers-color-scheme: dark) and (hover: hover) {
+        .voice .btn-primary:hover { background: var(--sage-dark); color: var(--card); }
+      }
     </style>
   </head>
   <body>
@@ -2040,6 +2078,55 @@
         </div>
       </section>
 
+      <!-- ===== 知りたいこと・あったらいいな ===== -->
+      <section class="voice" id="voice" aria-labelledby="voice-h">
+        <span class="sec-mark" aria-hidden="true"></span>
+        <h2 id="voice-h">知りたいこと・あったらいいなを<br />教えてください</h2>
+        <p class="voice-easy">必須は内容だけ。一言だけでも送れます</p>
+        <p class="voice-lead">
+          まだ入会を決めていなくても大丈夫です。クラブについて知りたいことでも、「こんなのがあったらいいな」でも、気軽に送ってください。お名前とメールアドレスは書かなくても送れます。
+        </p>
+
+        <form class="apply-form voice-form" id="voice-form" action="mailto:contact@mikkeworks.com" method="post" enctype="text/plain">
+          <div class="field">
+            <label for="v-message">内容<span class="req">必須</span></label>
+            <textarea id="v-message" name="message" rows="5" placeholder="例）見守りプランの写真チェックは、どんな写真を送ればいいですか？／こんなメニューがあったらうれしいです" required></textarea>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="v-name">お名前<span class="opt">任意</span></label>
+              <input id="v-name" name="name" type="text" autocomplete="name" placeholder="例）山田 花子" />
+            </div>
+            <div class="field">
+              <label for="v-email">メールアドレス<span class="opt">任意</span></label>
+              <input id="v-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例）you@example.com" />
+              <p class="hint">返信がほしい場合だけご記入ください。</p>
+            </div>
+          </div>
+
+          <button class="btn btn-primary apply-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+            送る
+          </button>
+          <p class="form-mail-note">
+            送信ボタンを押すと、入力内容を入れたメールが開きます。メールアプリで「送信」を押すと完了です。<br />
+            直接メールでも受け付けています：<a href="mailto:contact@mikkeworks.com">contact@mikkeworks.com</a>
+          </p>
+        </form>
+
+        <div class="apply-done" id="voice-done" hidden role="status">
+          <h3 id="voice-done-h" tabindex="-1">
+            <span class="done-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            メールを開きました。送信すると完了です
+          </h3>
+          <p><strong>メールアプリで「送信」を押してください。</strong>送信が終わるまでは、まだ届いていません。</p>
+          <p>メールが開かなかった場合は、下記の内容を <a href="mailto:contact@mikkeworks.com">contact@mikkeworks.com</a> へお送りください。</p>
+          <div class="done-summary" id="voice-summary"></div>
+          <p>ありがとうございます。いただいた内容を確認します。メールアドレスをご記入いただいた場合は、必要に応じて返信します。</p>
+        </div>
+      </section>
+
       <!-- ===== 申し込みフォーム ===== -->
       <div class="cta" id="contact">
         <span class="sec-mark" aria-hidden="true"></span>
@@ -2207,6 +2294,50 @@
             done.hidden = false;
             done.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
             var heading = document.getElementById("apply-done-h");
+            if (heading) heading.focus({ preventScroll: true });
+          }
+
+          window.location.href =
+            "mailto:contact@mikkeworks.com?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(body);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var form = document.getElementById("voice-form");
+        if (!form) return;
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+
+          function val(id) {
+            var el = document.getElementById(id);
+            return el ? el.value.trim() : "";
+          }
+          var email = val("v-email");
+          var lines = [
+            "みっけクラブへのご意見・ご質問",
+            "",
+            "【内容】",
+            val("v-message"),
+            "",
+            "【お名前】" + (val("v-name") || "（未記入）"),
+            "【メールアドレス】" + (email || "（未記入）"),
+            "【返信】" + (email ? "希望する" : "希望しない（メールアドレス未記入）"),
+          ];
+          var body = lines.join("\n");
+          var subject = "みっけクラブへのご意見・ご質問";
+
+          var done = document.getElementById("voice-done");
+          var summary = document.getElementById("voice-summary");
+          if (summary) summary.textContent = body;
+          if (done) {
+            done.hidden = false;
+            done.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+            var heading = document.getElementById("voice-done-h");
             if (heading) heading.focus({ preventScroll: true });
           }
 
