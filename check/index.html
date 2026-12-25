@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>みっけチェック｜小さなお店の来店導線診断 — MIKKEworks</title>
+<meta name="description" content="小さなお店の来店導線診断。Instagram・Googleマップ・公式サイトの情報のずれを見つけ、まず何を直すかがわかるレポートをお届けします。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -57,6 +58,15 @@ h2.title{margin:0 0 18px;font-size:clamp(26px,3.8vw,42px);line-height:1.45;font-
 section[id],#faq{scroll-margin-top:132px}.flowgrid{grid-auto-rows:auto!important}.flowgrid>.card{display:grid!important;grid-template-columns:86px 1fr;grid-template-areas:"img num" "img ttl" "img txt";column-gap:14px;text-align:left!important;align-items:start;padding:14px 16px!important}.flowgrid>.card img{grid-area:img;width:86px!important;height:86px!important;max-width:86px!important;margin:0!important;align-self:center}.flowgrid>.card .maru{grid-area:num;font-size:21px!important}.flowgrid>.card h3{grid-area:ttl;margin:0 0 4px!important}.flowgrid>.card p:last-of-type{grid-area:txt}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="みっけチェック｜小さなお店の来店導線診断 — MIKKEworks">
+<meta property="og:description" content="小さなお店の来店導線診断。Instagram・Googleマップ・公式サイトの情報のずれを見つけ、まず何を直すかがわかるレポートをお届けします。">
+<meta property="og:url" content="https://mikkeworks.com/check/">
+<meta property="og:image" content="https://mikkeworks.com/about.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="みっけチェック｜小さなお店の来店導線診断 — MIKKEworks">
+<meta name="twitter:description" content="小さなお店の来店導線診断。Instagram・Googleマップ・公式サイトの情報のずれを見つけ、まず何を直すかがわかるレポートをお届けします。">
+<meta name="twitter:image" content="https://mikkeworks.com/about.png">
 </head>
 <body>
 
@@ -299,7 +309,7 @@ MIKKEworks / SAMPLE REPORT</span>
         <p style="margin:12px 0 0;font-size:13.5px;font-weight:700">モニター価格の条件：提供前のスクリーンショットの使用許可と、納品後のアンケートへのご協力をお願いします</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch">
-        <p style="margin:0;background:#FFFDF8;color:var(--ink);border-radius:16px;padding:14px 18px;font-weight:700;font-size:14.5px;text-align:center">お申し込みから<br><span class="maru" style="font-weight:900;font-size:21px;color:var(--tomato)">7日以内に納品</span></p>
+        <p style="margin:0;background:#FFFDF8;color:var(--ink);border-radius:16px;padding:14px 18px;font-weight:700;font-size:14.5px;text-align:center">不足情報の確認後から<br><span class="maru" style="font-weight:900;font-size:21px;color:var(--tomato)">7日以内に納品</span></p>
         <a class="btn dark" href="#apply" style="justify-content:center">診断を申し込む →</a>
       </div>
     </div>
@@ -370,7 +380,7 @@ MIKKEworks / SAMPLE REPORT</span>
         <span>診断してほしい公開URL（Googleマップだけでも申し込めます）</span>
         <div id="url-rows" style="display:flex;flex-direction:column;gap:8px">
           <input required type="url" name="urls[]" placeholder="https://maps.app.goo.gl/…（マップだけでもOK）" style="font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff">
-          <input type="url" name="urls[]" placeholder="https://maps.app.goo.gl/…" style="font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff">
+          <input type="url" name="urls[]" placeholder="https://www.instagram.com/…（Instagram）" style="font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff">
           <input type="url" name="urls[]" placeholder="https://…（公式サイト）" style="font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff">
         </div>
         <button type="button" id="add-url" style="align-self:flex-start;font:inherit;font-size:13.5px;font-weight:700;background:var(--paper2);border:2px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;margin-top:2px">＋ URLを追加</button>
